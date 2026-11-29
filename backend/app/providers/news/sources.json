@@ -1,0 +1,212 @@
+[
+  {
+    "slug": "prothom-alo",
+    "name_bn": "প্রথম আলো",
+    "name_en": "Prothom Alo",
+    "website_url": "https://www.prothomalo.com/",
+    "feed_url": "https://www.prothomalo.com/stories.rss",
+    "allowed_feed_hosts": [
+      "www.prothomalo.com"
+    ],
+    "allowed_article_hosts": [
+      "www.prothomalo.com"
+    ],
+    "language": "bn",
+    "enabled": true,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "verified",
+      "verified_at": "2026-11-29T09:59:14Z",
+      "notes": "Independent first-party RSS audit; 57 accepted attributed links. Private headline reading only. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "jugantor",
+    "name_bn": "যুগান্তর",
+    "name_en": "Jugantor",
+    "website_url": "https://www.jugantor.com/",
+    "feed_url": "https://www.jugantor.com/feed/rss.xml",
+    "allowed_feed_hosts": [
+      "www.jugantor.com"
+    ],
+    "allowed_article_hosts": [
+      "www.jugantor.com"
+    ],
+    "language": "bn",
+    "enabled": false,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "failed",
+      "verified_at": null,
+      "notes": "Independent first-party probes returned HTTP 403 on 2026-11-29 UTC. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "kaler-kantho",
+    "name_bn": "কালের কণ্ঠ",
+    "name_en": "Kaler Kantho",
+    "website_url": "https://www.kalerkantho.com/",
+    "feed_url": "https://www.kalerkantho.com/rss.xml",
+    "allowed_feed_hosts": [
+      "www.kalerkantho.com"
+    ],
+    "allowed_article_hosts": [
+      "www.kalerkantho.com"
+    ],
+    "language": "bn",
+    "enabled": false,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "failed",
+      "verified_at": null,
+      "notes": "Independent first-party probes returned HTTP 403 on 2026-11-29 UTC. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "samakal",
+    "name_bn": "সমকাল",
+    "name_en": "Samakal",
+    "website_url": "https://samakal.com/",
+    "feed_url": "https://samakal.com/feed",
+    "allowed_feed_hosts": [
+      "samakal.com"
+    ],
+    "allowed_article_hosts": [
+      "samakal.com"
+    ],
+    "language": "bn",
+    "enabled": false,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "failed",
+      "verified_at": null,
+      "notes": "Independent first-party probes returned HTTP 403 on 2026-11-29 UTC. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "bangla-tribune",
+    "name_bn": "বাংলা ট্রিবিউন",
+    "name_en": "Bangla Tribune",
+    "website_url": "https://www.banglatribune.com/",
+    "feed_url": "https://www.banglatribune.com/feed/",
+    "allowed_feed_hosts": [
+      "www.banglatribune.com"
+    ],
+    "allowed_article_hosts": [
+      "www.banglatribune.com"
+    ],
+    "language": "bn",
+    "enabled": true,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "verified",
+      "verified_at": "2026-11-29T09:57:43Z",
+      "notes": "Independent first-party RSS audit; 100 accepted attributed links. Private headline reading only. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "jago-news-24",
+    "name_bn": "জাগো নিউজ ২৪",
+    "name_en": "Jago News 24",
+    "website_url": "https://www.jagonews24.com/",
+    "feed_url": "https://www.jagonews24.com/rss/rss.xml",
+    "allowed_feed_hosts": [
+      "www.jagonews24.com"
+    ],
+    "allowed_article_hosts": [
+      "www.jagonews24.com"
+    ],
+    "language": "bn",
+    "enabled": true,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "verified",
+      "verified_at": "2026-11-29T09:57:43Z",
+      "notes": "Independent first-party RSS audit; 100 accepted attributed links. Private headline reading only. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "banglanews24",
+    "name_bn": "বাংলানিউজ২৪",
+    "name_en": "Banglanews24",
+    "website_url": "https://www.banglanews24.com/",
+    "feed_url": "https://www.banglanews24.com/rss/rss.xml",
+    "allowed_feed_hosts": [
+      "www.banglanews24.com"
+    ],
+    "allowed_article_hosts": [
+      "www.banglanews24.com"
+    ],
+    "language": "bn",
+    "enabled": false,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "failed",
+      "verified_at": null,
+      "notes": "Independent first-party probes returned HTTP 403 on 2026-11-29 UTC. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "bangladesh-pratidin",
+    "name_bn": "বাংলাদেশ প্রতিদিন",
+    "name_en": "Bangladesh Pratidin",
+    "website_url": "https://www.bd-pratidin.com/",
+    "feed_url": null,
+    "allowed_feed_hosts": [
+      "www.bd-pratidin.com"
+    ],
+    "allowed_article_hosts": [
+      "www.bd-pratidin.com"
+    ],
+    "language": "bn",
+    "enabled": false,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "failed",
+      "verified_at": null,
+      "notes": "Independent first-party probes returned HTTP 403 on 2026-11-29 UTC. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "ittefaq",
+    "name_bn": "ইত্তেফাক",
+    "name_en": "Ittefaq",
+    "website_url": "https://www.ittefaq.com.bd/",
+    "feed_url": "https://www.ittefaq.com.bd/feed/",
+    "allowed_feed_hosts": [
+      "www.ittefaq.com.bd"
+    ],
+    "allowed_article_hosts": [
+      "www.ittefaq.com.bd"
+    ],
+    "language": "bn",
+    "enabled": true,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "verified",
+      "verified_at": "2026-11-29T09:59:14Z",
+      "notes": "Independent first-party RSS audit; 100 accepted attributed links. Private headline reading only. See docs/news-sources.md."
+    }
+  },
+  {
+    "slug": "bdnews24-bangla",
+    "name_bn": "বিডিনিউজ২৪ বাংলা",
+    "name_en": "bdnews24 Bangla",
+    "website_url": "https://bangla.bdnews24.com/",
+    "feed_url": "https://bangla.bdnews24.com/stories.rss",
+    "allowed_feed_hosts": [
+      "bangla.bdnews24.com"
+    ],
+    "allowed_article_hosts": [
+      "bangla.bdnews24.com"
+    ],
+    "language": "bn",
+    "enabled": true,
+    "content_policy": "headlines_only",
+    "verification": {
+      "status": "verified",
+      "verified_at": "2026-11-29T09:59:14Z",
+      "notes": "Independent first-party RSS audit; 41 accepted attributed links. Private headline reading only. See docs/news-sources.md."
+    }
+  }
+]

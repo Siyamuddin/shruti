@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Shruti test fixture (not news)</title>
+<item><guid isPermaLink="false">fixture-1</guid><title><![CDATA[<b>বাংলাদেশে পরীক্ষামূলক শিরোনাম</b><script>ignore-me</script>]]></title><link>https://PUBLISHER.example/story?a=1&amp;utm_source=feed#fragment</link><description><![CDATA[<p>শুধুমাত্র পরীক্ষার জন্য লেখা ছোট অনুচ্ছেদ।</p>]]></description><category>জাতীয়</category><pubDate>Sun, 02 Aug 2026 01:00:00 GMT</pubDate></item>
+<item><guid isPermaLink="false">duplicate-id</guid><title>বাংলাদেশে পরীক্ষামূলক শিরোনাম</title><link>https://publisher.example/story?a=1</link><category>জাতীয়</category><pubDate>Sun, 02 Aug 2026 01:01:00 GMT</pubDate></item>
+<item><title>বেআইনি লিংক</title><link>https://other.example/article</link></item>
+</channel></rss>

@@ -1,0 +1,27 @@
+import {useMutation,useQueryClient} from '@tanstack/react-query';
+import {useEffect} from 'react';
+import {Activity,RefreshCw} from 'lucide-react';
+import {api,useApi,type Source} from './api';
+import {PageHeading,State} from './components';
+import {clockLabel,dateLabel,numberLabel,useLanguage} from './i18n';
+
+type Stats={status?:string; scheduler_enabled?:boolean; refresh_running?:boolean; article_count?:number; audio_count?:number; database_bytes?:number; audio_bytes?:number; storage_bytes?:number; backend?:{status?:string};database?:string|{status?:string;healthy?:boolean;size_bytes?:number};scheduler?:{running?:boolean;status?:string;last_refresh_at?:string|null;next_refresh_at?:string|null};last_refresh_at?:string|null;next_refresh_at?:string|null;counts?:{articles?:number;audio_available?:number};storage?:{database_bytes?:number;audio_bytes?:number;total_bytes?:number};sources?:Source[];recent_errors?:(string|{message?:string;error?:string;source_slug?:string})[]};
+function useQueryStatusPoll(running:boolean|undefined,refetch:()=>unknown){useEffect(()=>{if(!running)return;const timer=window.setInterval(()=>void refetch(),2500);return ()=>window.clearInterval(timer);},[running,refetch]);}
+export default function System(){
+  const {lang,t}=useLanguage(); const query=useApi<Stats>('/system/status');const health=useApi<{status:string}>('/health');const client=useQueryClient();
+  const refresh=useMutation({mutationFn:()=>api<{status?:string;accepted?:boolean}>('/system/refresh','POST'),onSuccess:()=>client.invalidateQueries({predicate:q=>/^\/(?:system|health|sources|articles|editions|search)(?:$|[/?])/.test(String(q.queryKey[0]))})});
+  const data=query.data;const db=typeof data?.database==='object'?data.database:undefined;const running=data?.scheduler_enabled??data?.scheduler?.running;
+  useQueryStatusPoll(data?.refresh_running,query.refetch);const date=(x:string|null|undefined)=>x?`${dateLabel(x,lang,true)} · ${clockLabel(x,lang)}`:'—';
+  const n=(x:number|undefined)=>typeof x==='number'?numberLabel(x,lang):'—';
+  const storage=(x:number|undefined)=>typeof x==='number'?`${numberLabel(Math.round(x/1024),lang)} KiB`:'—';
+  const status=(value:string|undefined)=>value==='ok'||value==='healthy'?t('সচল','Healthy'):value??'—';
+  return <><PageHeading kicker={t('স্থানীয় নির্ণয়','LOCAL DIAGNOSTICS')} title={t('সিস্টেমের অবস্থা','System status')} description={t('সংবাদ হালনাগাদ, প্রকাশকের সংযোগ ও স্থানীয় ডেটার অবস্থা।','Inspect refreshes, publisher connections, and local storage.')} icon={<Activity size={27}/>}/>
+    <button className="primary-button" disabled={refresh.isPending} onClick={()=>refresh.mutate()}><RefreshCw size={18}/>{refresh.isPending?t('হালনাগাদ হচ্ছে…','Refreshing…'):t('এখনই হালনাগাদ করুন','Refresh now')}</button>
+    {refresh.isSuccess&&<p role="status" className="diagnostic-note">{refresh.data.status==='running'?t('হালনাগাদ ইতিমধ্যে চলছে।','A refresh is already running.'):refresh.data.status==='accepted'?t('হালনাগাদ শুরু হয়েছে।','Refresh requested.'):t('হালনাগাদের অনুরোধ সম্পন্ন হয়েছে।','The refresh request completed.')}</p>}{refresh.isError&&<p role="alert" className="diagnostic-note">{t('হালনাগাদ শুরু হয়নি।','Could not request a refresh.')}</p>}
+    {query.isPending?<State kind="loading"/>:query.isError||!data?<State kind="error" retry={()=>{void query.refetch();void health.refetch();}}/>:<>
+      <dl className="diagnostic-grid">{[[t('ব্যাকএন্ড','Backend'),status(data.backend?.status??data.status??health.data?.status)],[t('ডেটাবেস','Database'),status(typeof data.database==='string'?data.database:db?.status??(db?.healthy===true?'healthy':db?.healthy===false?'unhealthy':undefined))],[t('স্বয়ংক্রিয় হালনাগাদ','Scheduler'),running===true?t('চালু','Running'):running===false?t('বন্ধ','Stopped'):status(data.scheduler?.status)],[t('সর্বশেষ হালনাগাদ','Last refresh'),date(data.last_refresh_at??data.scheduler?.last_refresh_at)],[t('পরবর্তী হালনাগাদ','Next refresh'),date(data.next_refresh_at??data.scheduler?.next_refresh_at)],[t('সংগৃহীত খবর','Articles ingested'),n(data.article_count??data.counts?.articles)],[t('উপলভ্য অডিও','Available audio'),n(data.audio_count??data.counts?.audio_available)],[t('ডেটাবেসের আকার','Database size'),storage(data.database_bytes??data.storage?.database_bytes??db?.size_bytes)],[t('অডিওর আকার','Audio storage'),storage(data.audio_bytes??data.storage?.audio_bytes)],[t('মোট সংরক্ষণ','Total storage'),storage(data.storage_bytes??data.storage?.total_bytes)]].map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+      <h2 className="collection-title">{t('প্রকাশকের ফিড','Publisher feeds')}</h2>{data.sources?.length?<ul className="entry-list">{data.sources.map(s=><li key={s.slug}><div className="entry-text"><strong>{lang==='bn'?s.name_bn:s.name_en}</strong><small>{date(s.last_success_at??s.last_fetched_at)}{s.last_error?` · ${s.last_error}`:''}</small></div><span className="badge">{s.enabled?status(s.health_status) : t('বন্ধ','Disabled')}</span></li>)}</ul>:<p className="subtle-note">{t('ফিডের তথ্য নেই।','No feed details returned.')}</p>}
+      <h2 className="collection-title">{t('সাম্প্রতিক ত্রুটি','Recent errors')}</h2>{data.recent_errors?.length?<ul className="entry-list">{data.recent_errors.map((e,i)=><li key={i}>{typeof e==='string'?e:`${e.source_slug?`${e.source_slug}: `:''}${e.message??e.error??'—'}`}</li>)}</ul>:<p className="subtle-note">{t('কোনো সাম্প্রতিক ত্রুটি নেই।','No recent errors reported.')}</p>}
+    </>}
+  </>;
+}
